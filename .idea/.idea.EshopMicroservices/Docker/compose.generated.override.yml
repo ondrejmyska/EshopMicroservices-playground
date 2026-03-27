@@ -1,0 +1,60 @@
+# This is a generated file. Not intended for manual editing.
+services:
+  orderservice-api:
+    build:
+      context: "C:\\Projects\\EshopMicroservices"
+      dockerfile: "src/OrderService/OrderService.API/OrderService.API/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net10.0/OrderService.API.dll"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "orderservice-api:dev"
+    ports: []
+    volumes:
+    - "C:\\Projects\\EshopMicroservices\\src\\OrderService\\OrderService.API\\OrderService.API:/app:rw"
+    - "C:\\Projects\\EshopMicroservices:/src:rw"
+    - "C:\\Users\\OMyska\\.nuget\\packages:/home/app/.nuget/packages"
+    working_dir: "/app"
+  productservice-api:
+    build:
+      context: "C:\\Projects\\EshopMicroservices"
+      dockerfile: "src/ProductService/ProductService.API/ProductService.API/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net10.0/ProductService.API.dll"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "productservice-api:dev"
+    ports: []
+    volumes:
+    - "C:\\Projects\\EshopMicroservices\\src\\ProductService\\ProductService.API\\\
+      ProductService.API:/app:rw"
+    - "C:\\Projects\\EshopMicroservices:/src:rw"
+    - "C:\\Users\\OMyska\\.nuget\\packages:/home/app/.nuget/packages"
+    working_dir: "/app"
+  userservice-api:
+    build:
+      context: "C:\\Projects\\EshopMicroservices"
+      dockerfile: "src/UserService/UserService.API/UserService.API/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net10.0/UserService.API.dll"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "userservice-api:dev"
+    ports: []
+    volumes:
+    - "C:\\Projects\\EshopMicroservices\\src\\UserService\\UserService.API\\UserService.API:/app:rw"
+    - "C:\\Projects\\EshopMicroservices:/src:rw"
+    - "C:\\Users\\OMyska\\.nuget\\packages:/home/app/.nuget/packages"
+    working_dir: "/app"

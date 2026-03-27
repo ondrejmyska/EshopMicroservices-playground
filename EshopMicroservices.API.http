@@ -1,0 +1,54 @@
+@UserServiceAPI_HostAddress = http://localhost:8080
+
+### Create user
+POST {{UserServiceAPI_HostAddress}}/api/v1/users/create/
+Content-Type: application/json
+
+{
+  "firstName": "Martin4",
+  "lastName": "Novak3",
+  "email": "martin.novak9@example.com",
+  "password": "SuperSecret123!"
+}
+
+### Login and save bearer
+POST {{UserServiceAPI_HostAddress}}/api/v1/users/login
+Content-Type: application/json
+
+{
+  "email": "martin.novak9@example.com",
+  "password": "SuperSecret123!"
+}
+
+> {% client.global.set("access_token", response.body.bearer) %}
+
+###
+@ProductServiceAPI_HostAddress = http://localhost:8082
+
+### Inititalize product catalog, if not initialized it is not possible to make order, because of missing data
+POST {{ProductServiceAPI_HostAddress}}/api/v1/productsManagement/initializeInstruction
+Authorization: Bearer {{access_token}}
+
+
+### Post order
+POST {{OrderServiceAPI_HostAddress}}/api/v1/orders
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "Items" : [
+    {
+      "ProductId" : "4215ac62-dfd0-4305-859e-4a0b5e56e532",
+      "Quantity": 2,
+      "Price" : 11
+    }
+  ]
+}
+
+### Get Orders
+@OrderServiceAPI_HostAddress = http://localhost:8081
+
+GET {{OrderServiceAPI_HostAddress}}/api/v1/orders/
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
